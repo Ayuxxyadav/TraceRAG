@@ -1,0 +1,22 @@
+# Python-generated files
+__pycache__/
+*.py[oc]
+build/
+dist/
+wheels/
+*.egg-info
+
+# Virtual environments
+.venv
+
+# Secrets (never commit real API keys!)
+.env
+.env.*
+!.env.example
+
+# macOS metadata
+.DS_Store
+
+# Generated ingestion artifacts (recreated via Option 1)
+*.pdf
+advanced_chunks.jsonl

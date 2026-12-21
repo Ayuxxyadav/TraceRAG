@@ -1,0 +1,28 @@
+[project]
+name = "tracerag"
+version = "0.1.0"
+description = "TraceRAG — Zero-framework, grounded & self-verifying Advanced RAG engine in modular Python"
+readme = "README.md"
+authors = [
+    { name = "Ayush Yadav", email = "ayush.yadav@leadwisdoms.com" }
+]
+requires-python = ">=3.13"
+dependencies = [
+    "dotenv>=0.9.9",
+    "fpdf2>=2.9.0",
+    "groq>=1.7.0",
+    "loadenv>=0.1.1",
+    "pinecone>=11.0.0",
+    "pypdf>=7.4.1",
+    "rank-bm25>=0.2.2",
+    "sentence-transformers>=6.3.0",
+]
+
+[project.scripts]
+rag = "rag:main"
+
+[build-system]
+requires = ["uv_build>=0.12.3,<0.13.0"]
+build-backend = "uv_build"
+[tool.uv]
+package = false

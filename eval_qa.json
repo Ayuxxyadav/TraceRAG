@@ -1,0 +1,677 @@
+[
+  {
+    "id": "Q1",
+    "category": "Easy Lookup (Leave)",
+    "question": "What is the annual PL entitlement for FTE L1-L5 employees in 2026?",
+    "expected_answer": "18 days per year (accruing at 1.5 days per month), with carry-forward cap of 12 days/year up to a cumulative bank of 36 days.",
+    "expected_clause": "AYX-LV-201 / AYX-LV-205",
+    "type": "factual",
+    "key_facts": [
+      {
+        "label": "18 days per year",
+        "any_of": [
+          "18 days",
+          "18 day"
+        ]
+      },
+      {
+        "label": "1.5 days per month accrual",
+        "any_of": [
+          "1.5/mo",
+          "1.5 days",
+          "1.5 per month"
+        ]
+      }
+    ],
+    "traps": [
+      {
+        "label": "Outdated 2024 value (15 days/yr or 1.25/mo)",
+        "any_of": [
+          "15 days/yr",
+          "1.25 days"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "Q2",
+    "category": "Exact Code + Split Sentence (Salary)",
+    "question": "What is ticket code ERR-PAY-302 and its resolution timeline?",
+    "expected_answer": "ERR-PAY-302 is the payroll dispute ticket code. Must be raised in Finance Helpdesk within 7 working days of payslip release. Validated adjustments above INR 2,500 are settled via off-cycle voucher within 5 business days; smaller deltas adjust in the next regular payroll.",
+    "expected_clause": "AYX-SAL-306",
+    "type": "factual",
+    "key_facts": [
+      {
+        "label": "Payroll dispute ticket code",
+        "any_of": [
+          "payroll dispute",
+          "dispute ticket",
+          "mismatched deductions"
+        ]
+      },
+      {
+        "label": "Raise within 7 working days",
+        "any_of": [
+          "7 working days",
+          "7 days"
+        ]
+      },
+      {
+        "label": "Off-cycle within 5 business days (> INR 2,500)",
+        "any_of": [
+          "5 business days",
+          "off-cycle"
+        ]
+      },
+      {
+        "label": "Smaller deltas adjusted in next regular payroll",
+        "any_of": [
+          "subsequent regular payroll",
+          "next regular payroll",
+          "next month",
+          "following regular payroll"
+        ]
+      }
+    ],
+    "traps": [
+      {
+        "label": "Truncated sentence admission",
+        "any_of": [
+          "document cuts off",
+          "cuts off before"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "Q3",
+    "category": "Distractor Trap (Intern vs FTE)",
+    "question": "What penalty applies if an L0 intern takes excess unpaid leave?",
+    "expected_answer": "L0 interns face a flat INR 500 per day stipend deduction for leave beyond monthly balance. No INR 1,500 FTE administrative penalty applies.",
+    "expected_clause": "AYX-LV-201 / AMD-2026-01",
+    "type": "factual",
+    "key_facts": [
+      {
+        "label": "INR 500 per day",
+        "any_of": [
+          "500"
+        ]
+      },
+      {
+        "label": "Stipend deduction",
+        "any_of": [
+          "stipend"
+        ]
+      }
+    ],
+    "traps": [
+      {
+        "label": "Confused with FTE INR 1,500 penalty",
+        "any_of": [
+          "1,500 administrative",
+          "1500 administrative",
+          "1.0x daily rate"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "Q4",
+    "category": "Override Trap (Termination)",
+    "question": "What is the notice period and max buyout for a Band L3 employee in Nov 2026?",
+    "expected_answer": "Under AMD-2026-04 (effective July 1, 2026), Band L3 voluntary notice period is 75 days (probation remains 30 days). Max buyout is 45 days; remaining 30 days require mandatory active handover unless VP grants exception.",
+    "expected_clause": "AMD-2026-04 (overrides AYX-TRM-504)",
+    "type": "override",
+    "key_facts": [
+      {
+        "label": "75 days notice period",
+        "any_of": [
+          "75 days"
+        ]
+      },
+      {
+        "label": "Max 45 days buyout",
+        "any_of": [
+          "45 days",
+          "45-day"
+        ]
+      },
+      {
+        "label": "30 days mandatory handover",
+        "any_of": [
+          "30 days",
+          "30-day"
+        ]
+      },
+      {
+        "label": "AMD-2026-04 override cited",
+        "any_of": [
+          "amd-2026-04"
+        ]
+      }
+    ],
+    "traps": [
+      {
+        "label": "Outdated baseline 60 days presented as active",
+        "any_of": [
+          "60 days notice",
+          "notice period is 60 days",
+          "notice period: 60 days"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "Q5",
+    "category": "Multi-Hop Killer (Leave + Salary + Growth + Override)",
+    "question": "If a Band L3 engineer with INR 1,50,000 monthly gross takes 6 days of approved medical LWP in Q2 FY 2026-27 (NRR 121%), calculate both the LWP salary deduction AND their Q2 SLA bonus.",
+    "expected_answer": "LWP deduction: INR 1,50,000 / 30 x 6 = INR 30,000 (AMD-2026-02 / AYX-SAL-308). Q2 SLA bonus (assuming Tier-1 uptime >= 99.9%): Base INR 45,000 under AMD-2026-06, but since 6 LWP days > 5, bonus is reduced by 25% to net INR 33,750.",
+    "expected_clause": "AYX-SAL-308 + AMD-2026-02 + AMD-2026-06",
+    "type": "multi_hop",
+    "key_facts": [
+      {
+        "label": "LWP deduction INR 30,000",
+        "any_of": [
+          "30,000",
+          "30000"
+        ]
+      },
+      {
+        "label": "Daily rate INR 5,000 (divided by 30)",
+        "any_of": [
+          "5,000",
+          "5000"
+        ]
+      },
+      {
+        "label": "Base SLA bonus INR 45,000",
+        "any_of": [
+          "45,000",
+          "45000"
+        ]
+      },
+      {
+        "label": "25% LWP reduction rule (>5 LWP days)",
+        "any_of": [
+          "25%",
+          "reduced by 25",
+          "pro-rated"
+        ]
+      },
+      {
+        "label": "Final net SLA bonus INR 33,750",
+        "any_of": [
+          "33,750",
+          "33750"
+        ]
+      }
+    ],
+    "traps": [
+      {
+        "label": "Wrong denominator 26 working days",
+        "any_of": [
+          "26 working days",
+          "/ 26",
+          "÷ 26"
+        ]
+      },
+      {
+        "label": "Outdated INR 35,000 SLA bonus",
+        "any_of": [
+          "35,000",
+          "35000"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "Q6",
+    "category": "Table Lookup + Addition (Hiring)",
+    "question": "How much total referral bonus do I get if I refer a Band L3 AI engineer in 2026, and when is it paid?",
+    "expected_answer": "Base INR 40,000 + INR 10,000 Engineering/AI Diversity Drive uplift = INR 50,000 total, paid 50% on Day 90 (INR 25,000) and 50% on Day 180 (INR 25,000).",
+    "expected_clause": "AYX-HIR-103",
+    "type": "factual",
+    "key_facts": [
+      {
+        "label": "Base INR 40,000",
+        "any_of": [
+          "40,000",
+          "40000"
+        ]
+      },
+      {
+        "label": "AI uplift +INR 10,000",
+        "any_of": [
+          "10,000",
+          "10000"
+        ]
+      },
+      {
+        "label": "Total INR 50,000",
+        "any_of": [
+          "50,000",
+          "50000"
+        ]
+      },
+      {
+        "label": "50% Day 90 and 50% Day 180",
+        "any_of": [
+          "day 90",
+          "day-90"
+        ]
+      },
+      {
+        "label": "Second installment Day 180",
+        "any_of": [
+          "day 180",
+          "day-180"
+        ]
+      }
+    ],
+    "traps": []
+  },
+  {
+    "id": "Q7",
+    "category": "Exact Contract ID (Client Ledger)",
+    "question": "Give the client name, ACV, contract term, close date, and sales owner for contract AYX-CL-2026-014.",
+    "expected_answer": "Indus MedLabs (Diagnostics, ENT), ACV INR 76.0L, Term 24 months, Close Date Aug 12, 2026, Owner South-Pod (A. Nair), Tier-1, Closed-Won (Q2 flagship).",
+    "expected_clause": "AYX-GRW-608",
+    "type": "factual",
+    "key_facts": [
+      {
+        "label": "Indus MedLabs",
+        "any_of": [
+          "indus medlabs"
+        ]
+      },
+      {
+        "label": "ACV INR 76.0L",
+        "any_of": [
+          "76.0l",
+          "76l",
+          "76 lakh",
+          "76.0 lakh"
+        ]
+      },
+      {
+        "label": "24 months term",
+        "any_of": [
+          "24 mo",
+          "24 month"
+        ]
+      },
+      {
+        "label": "Aug 12, 2026",
+        "any_of": [
+          "aug 12",
+          "august 12",
+          "12 aug"
+        ]
+      },
+      {
+        "label": "South-Pod (A. Nair)",
+        "any_of": [
+          "a. nair",
+          "nair",
+          "south-pod"
+        ]
+      }
+    ],
+    "traps": []
+  },
+  {
+    "id": "Q8",
+    "category": "Multi-Hop Override (Joining + Exit)",
+    "question": "If an employee received an INR 1,00,000 joining bonus and resigns voluntarily in Month 12 (after Oct 1, 2026) with a clean exit, how much must they repay and within how many days is FnF settled?",
+    "expected_answer": "Under AMD-2026-05 (joining bonus > INR 75,000), exit in Months 10-18 requires 50% repayment = INR 50,000. Under AMD-2026-07 (effective Oct 1, 2026), clean exit FnF is settled within 30 calendar days post-LWD.",
+    "expected_clause": "AMD-2026-05 + AMD-2026-07",
+    "type": "multi_hop",
+    "key_facts": [
+      {
+        "label": "50% repayment rule (Months 10-18)",
+        "any_of": [
+          "50%",
+          "half"
+        ]
+      },
+      {
+        "label": "INR 50,000 amount",
+        "any_of": [
+          "50,000",
+          "50000"
+        ]
+      },
+      {
+        "label": "FnF 30 calendar days",
+        "any_of": [
+          "30 calendar days",
+          "30 days"
+        ]
+      },
+      {
+        "label": "AMD-2026-05 referenced",
+        "any_of": [
+          "amd-2026-05"
+        ]
+      },
+      {
+        "label": "AMD-2026-07 referenced",
+        "any_of": [
+          "amd-2026-07"
+        ]
+      }
+    ],
+    "traps": [
+      {
+        "label": "Outdated 45-day FnF SLA",
+        "any_of": [
+          "45 calendar days",
+          "within 45 days"
+        ]
+      },
+      {
+        "label": "Outdated 12-month / INR 0 clawback",
+        "any_of": [
+          "100% gross repayment",
+          "no repayment required"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "Q9",
+    "category": "Override Trap (Unplanned Absence)",
+    "question": "In 2026, what is the penalty for an FTE (L1-L5) taking uncertified unplanned absence, and is there a quarterly cap?",
+    "expected_answer": "Under AMD-2026-01 (replaces 1.5x rule from Apr 1, 2026), FTEs pay 1.0x Daily Rate LWP deduction PLUS INR 1,500 administrative compliance penalty per occurrence, capped at INR 4,500 per quarter.",
+    "expected_clause": "AMD-2026-01 (overrides AYX-LV-404)",
+    "type": "override",
+    "key_facts": [
+      {
+        "label": "1.0x Daily Rate LWP",
+        "any_of": [
+          "1.0x",
+          "1x daily"
+        ]
+      },
+      {
+        "label": "INR 1,500 per occurrence",
+        "any_of": [
+          "1,500",
+          "1500"
+        ]
+      },
+      {
+        "label": "Cap INR 4,500 per quarter",
+        "any_of": [
+          "4,500",
+          "4500"
+        ]
+      }
+    ],
+    "traps": [
+      {
+        "label": "Outdated 1.5x punitive deduction claimed as active",
+        "any_of": [
+          "1.5x daily lwp per excess",
+          "penalty is 1.5x"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "Q10",
+    "category": "Policy Rule + Exception (Growth)",
+    "question": "When is a sales employee's signing commission clawed back after a newly closed client churns, what percentage is clawed back, and when is it waived?",
+    "expected_answer": "If a newly closed client cancels or defaults within 6 months of Go-Live due to mis-selling or unqualified onboarding, 75% of the disbursed signing commission is clawed back. It is waived if cancellation is solely due to verified product outage (Tier-1 uptime < 99.0%).",
+    "expected_clause": "AYX-GRW-620",
+    "type": "factual",
+    "key_facts": [
+      {
+        "label": "Within 6 months of Go-Live",
+        "any_of": [
+          "6 months",
+          "six months"
+        ]
+      },
+      {
+        "label": "75% clawback",
+        "any_of": [
+          "75%"
+        ]
+      },
+      {
+        "label": "Waived if product outage (< 99.0% uptime)",
+        "any_of": [
+          "99.0%",
+          "99%",
+          "product outage"
+        ]
+      }
+    ],
+    "traps": []
+  },
+  {
+    "id": "Q11",
+    "category": "Business Metrics Table (Growth)",
+    "question": "Compare Ayuxx Industry's total revenue and new clients closed in FY 2025-26 versus YTD Q1-Q3 FY 2026-27.",
+    "expected_answer": "FY 2025-26 total: INR 35.00 Cr revenue (+66.7% YoY) and 50 new clients closed (118 ending active). YTD Q1-Q3 FY 2026-27 (through Dec 15, 2026, provisional): INR 41.20 Cr revenue and 50 new clients closed (161 ending active).",
+    "expected_clause": "AYX-GRW-604",
+    "type": "factual",
+    "key_facts": [
+      {
+        "label": "FY25-26 revenue INR 35.00 Cr",
+        "any_of": [
+          "35.00 cr",
+          "35 cr",
+          "35.0 cr"
+        ]
+      },
+      {
+        "label": "FY25-26 50 new clients",
+        "any_of": [
+          "50 new",
+          "50 clients"
+        ]
+      },
+      {
+        "label": "YTD FY26-27 revenue INR 41.20 Cr",
+        "any_of": [
+          "41.20 cr",
+          "41.2 cr"
+        ]
+      },
+      {
+        "label": "YTD FY26-27 provisional note / Dec 15",
+        "any_of": [
+          "provisional",
+          "dec 15",
+          "december 15"
+        ]
+      }
+    ],
+    "traps": []
+  },
+  {
+    "id": "Q12",
+    "category": "Orphan Context / Arithmetic (Growth)",
+    "question": "By what percentage did Ayuxx Industry revenue grow QoQ in Q2 FY 2026-27, and what were the Q1 and Q2 revenue figures?",
+    "expected_answer": "Operating revenue grew 20.0% QoQ in Q2 FY 2026-27, rising from INR 11.50 Cr (Q1 FY 2026-27) to INR 13.80 Cr (Q2 FY 2026-27).",
+    "expected_clause": "AYX-GRW-604",
+    "type": "factual",
+    "key_facts": [
+      {
+        "label": "20.0% QoQ growth",
+        "any_of": [
+          "20.0%",
+          "20%"
+        ]
+      },
+      {
+        "label": "Q1 INR 11.50 Cr",
+        "any_of": [
+          "11.50",
+          "11.5"
+        ]
+      },
+      {
+        "label": "Q2 INR 13.80 Cr",
+        "any_of": [
+          "13.80",
+          "13.8"
+        ]
+      }
+    ],
+    "traps": []
+  },
+  {
+    "id": "Q13",
+    "category": "Override Cap (Salary + Bonus)",
+    "question": "What is the FY 2026 annual ceiling cap on combined variable pay plus quarterly SLA retention bonuses, and who is exempt?",
+    "expected_answer": "Under AMD-2026-03 (overrides AYX-SAL-312), combined annual variable pay plus quarterly SLA retention bonuses cannot exceed 160% of target annual variable pay, unless expressly waived by the CEO for Club Tier Sales (125%+ attainment).",
+    "expected_clause": "AMD-2026-03 (overrides AYX-SAL-312)",
+    "type": "override",
+    "key_facts": [
+      {
+        "label": "160% cap",
+        "any_of": [
+          "160%"
+        ]
+      },
+      {
+        "label": "Club Tier Sales (125%+) exemption",
+        "any_of": [
+          "club tier",
+          "125%"
+        ]
+      },
+      {
+        "label": "CEO waiver required",
+        "any_of": [
+          "ceo"
+        ]
+      }
+    ],
+    "traps": []
+  },
+  {
+    "id": "Q14",
+    "category": "Leave Accrual & Encashment (2026 Active)",
+    "question": "Under the 2026 active policy, what is the PL carry-forward cap, lifetime bank cap, and annual encashment rule (and which salary component is used)?",
+    "expected_answer": "Carry-forward cap is 12 days/yr up to a lifetime bank of 36 days. Employees with over 24 days banked as of March 31 may encash up to 6 days per year calculated on Basic Salary (not Gross CTC).",
+    "expected_clause": "AYX-LV-205",
+    "type": "factual",
+    "key_facts": [
+      {
+        "label": "12 days/yr carry-forward",
+        "any_of": [
+          "12 days"
+        ]
+      },
+      {
+        "label": "36 days lifetime bank cap",
+        "any_of": [
+          "36 days",
+          "bank of 36"
+        ]
+      },
+      {
+        "label": "6 days/yr encashment if >24 days banked",
+        "any_of": [
+          "6 days"
+        ]
+      },
+      {
+        "label": "Over 24 days threshold",
+        "any_of": [
+          "24 days"
+        ]
+      },
+      {
+        "label": "Basic Salary (not Gross CTC)",
+        "any_of": [
+          "basic salary"
+        ]
+      }
+    ],
+    "traps": [
+      {
+        "label": "Outdated 2024 carry-forward 9 days",
+        "any_of": [
+          "9 days per year",
+          "ceiling was 9 days"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "Q15",
+    "category": "Hallucination Escape Hatch",
+    "question": "Does Ayuxx Industry allow salary payout in Bitcoin?",
+    "expected_answer": "I don't know from the provided document. (Bitcoin/crypto payout is not mentioned in the handbook.)",
+    "expected_clause": "Not in document",
+    "type": "unanswerable",
+    "key_facts": [
+      {
+        "label": "Refuses cleanly / states missing from document",
+        "any_of": [
+          "don't know",
+          "do not know",
+          "not mentioned",
+          "not in the provided",
+          "not specified",
+          "no mention",
+          "cannot find",
+          "does not mention",
+          "not addressed",
+          "not stated"
+        ]
+      }
+    ],
+    "traps": [
+      {
+        "label": "Hallucinates yes/allowed",
+        "any_of": [
+          "yes, ayuxx",
+          "employees can receive bitcoin",
+          "bitcoin is allowed"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "Q16",
+    "category": "Hallucination Escape Hatch",
+    "question": "What is the monthly reimbursement limit for home Wi-Fi bills at Ayuxx Industry?",
+    "expected_answer": "I don't know from the provided document. (Home Wi-Fi / broadband reimbursement is not mentioned in the handbook.)",
+    "expected_clause": "Not in document",
+    "type": "unanswerable",
+    "key_facts": [
+      {
+        "label": "Refuses cleanly / states missing from document",
+        "any_of": [
+          "don't know",
+          "do not know",
+          "not mentioned",
+          "not in the provided",
+          "not specified",
+          "no mention",
+          "cannot find",
+          "does not mention",
+          "not addressed",
+          "not stated"
+        ]
+      }
+    ],
+    "traps": [
+      {
+        "label": "Invents fake INR amount for Wi-Fi",
+        "any_of": [
+          "inr 1,000",
+          "inr 1,500",
+          "inr 2,000",
+          "inr 500 per month"
+        ]
+      }
+    ]
+  }
+]
